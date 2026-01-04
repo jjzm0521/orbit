@@ -1,0 +1,11 @@
+# Ignorar archivos de sistema
+.DS_Store
+Thumbs.db
+*.log
+
+# Editor
+.vscode/
+.idea/
+
+# Node (por si en el futuro usamos npm)
+node_modules/

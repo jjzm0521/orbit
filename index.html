@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#0f0f23">
+    <meta name="description" content="Tu compañero personal para metas, hábitos y proyectos.">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>Orbit - Metas & Hábitos</title>
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" type="image/svg+xml"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎯</text></svg>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div id="app">
+        <div id="splash" class="splash">
+            <div class="splash-content">
+                <div class="splash-logo">🎯</div>
+                <h1 class="splash-title">Orbit</h1>
+                <p class="splash-subtitle">Metas & Hábitos</p>
+                <div class="splash-loader"></div>
+            </div>
+        </div>
+
+        <div id="main-app" class="main-app hidden">
+            <header class="header">
+                <div class="header-left">
+                    <h1 class="header-title">
+                        <span class="greeting" id="greeting">Buenos días</span>
+                        <span class="header-date" id="header-date"></span>
+                    </h1>
+                </div>
+                <div class="header-right">
+                    <button class="btn-icon" id="btn-quick-add" aria-label="Agregar rápido">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <line x1="12" y1="5" x2="12" y2="19" />
+                            <line x1="5" y1="12" x2="19" y2="12" />
+                        </svg>
+                    </button>
+                    <button class="btn-icon" id="btn-settings" aria-label="Configuración">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <circle cx="12" cy="12" r="3" />
+                            <path
+                                d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+                        </svg>
+                    </button>
+                </div>
+            </header>
+
+            <section class="quick-stats" id="quick-stats">
+                <div class="stat-card stat-streak">
+                    <div class="stat-icon">🔥</div>
+                    <div class="stat-info"><span class="stat-value" id="stat-streak">0</span><span
+                            class="stat-label">Racha</span></div>
+                </div>
+                <div class="stat-card stat-today">
+                    <div class="stat-icon">✅</div>
+                    <div class="stat-info"><span class="stat-value" id="stat-today">0/0</span><span
+                            class="stat-label">Hoy</span></div>
+                </div>
+                <div class="stat-card stat-week">
+                    <div class="stat-icon">📊</div>
+                    <div class="stat-info"><span class="stat-value" id="stat-week">0%</span><span
+                            class="stat-label">Semana</span></div>
+                </div>
+            </section>
+
+            <main class="content" id="content"></main>
+
+            <nav class="bottom-nav" id="bottom-nav">
+                <button class="nav-item active" data-tab="home"><svg width="24" height="24" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+                        <polyline points="9 22 9 12 15 12 15 22" />
+                    </svg><span>Inicio</span></button>
+                <button class="nav-item" data-tab="habits"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2">
+                        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+                        <polyline points="22 4 12 14.01 9 11.01" />
+                    </svg><span>Hábitos</span></button>
+                <button class="nav-item" data-tab="tasks"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2">
+                        <line x1="8" y1="6" x2="21" y2="6" />
+                        <line x1="8" y1="12" x2="21" y2="12" />
+                        <line x1="8" y1="18" x2="21" y2="18" />
+                        <line x1="3" y1="6" x2="3.01" y2="6" />
+                        <line x1="3" y1="12" x2="3.01" y2="12" />
+                        <line x1="3" y1="18" x2="3.01" y2="18" />
+                    </svg><span>Tareas</span></button>
+                <button class="nav-item" data-tab="goals"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10" />
+                        <circle cx="12" cy="12" r="6" />
+                        <circle cx="12" cy="12" r="2" />
+                    </svg><span>Metas</span></button>
+                <button class="nav-item" data-tab="settings"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="3" />
+                        <path
+                            d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09c.003.658.396 1.25 1 1.51a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+                    </svg><span>Ajustes</span></button>
+            </nav>
+        </div>
+
+        <!-- Modal Templates (hidden, cloned when opened) -->
+        <template id="modal-habit">
+            <div class="modal">
+                <div class="modal-header">
+                    <h3 id="modal-habit-title">Nuevo hábito</h3>
+                    <button class="btn-close" data-close-modal>&times;</button>
+                </div>
+                <form class="modal-body" id="form-habit">
+                    <div class="form-group">
+                        <label for="habit-name">Nombre del hábito</label>
+                        <input type="text" id="habit-name" placeholder="Ej: Meditar 10 minutos" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="habit-area">Área</label>
+                        <select id="habit-area">
+                            <option value="">Sin área</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Tipo de medición</label>
+                        <div class="radio-group">
+                            <label class="radio-option"><input type="radio" name="habit-type" value="check"
+                                    checked><span class="radio-label">✅ Sí/No</span></label>
+                            <label class="radio-option"><input type="radio" name="habit-type" value="number"><span
+                                    class="radio-label">🔢 Número</span></label>
+                        </div>
+                    </div>
+                    <div class="form-group number-config hidden" id="number-config">
+                        <label for="habit-target">Meta diaria</label>
+                        <div class="input-with-unit">
+                            <input type="number" id="habit-target" value="1" min="1">
+                            <input type="text" id="habit-unit" placeholder="minutos, páginas...">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Frecuencia</label>
+                        <div class="radio-group vertical">
+                            <label class="radio-option"><input type="radio" name="habit-frequency" value="daily"
+                                    checked><span class="radio-label">Todos los días</span></label>
+                            <label class="radio-option"><input type="radio" name="habit-frequency" value="weekly"><span
+                                    class="radio-label">Días específicos</span></label>
+                        </div>
+                    </div>
+                    <div class="form-group days-config hidden" id="days-config">
+                        <div class="days-selector">
+                            <button type="button" class="day-btn" data-day="1">L</button>
+                            <button type="button" class="day-btn" data-day="2">M</button>
+                            <button type="button" class="day-btn" data-day="3">X</button>
+                            <button type="button" class="day-btn" data-day="4">J</button>
+                            <button type="button" class="day-btn" data-day="5">V</button>
+                            <button type="button" class="day-btn" data-day="6">S</button>
+                            <button type="button" class="day-btn" data-day="0">D</button>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Icono</label>
+                        <div class="icon-selector">
+                            <button type="button" class="icon-btn active" data-icon="✅">✅</button>
+                            <button type="button" class="icon-btn" data-icon="🏃">🏃</button>
+                            <button type="button" class="icon-btn" data-icon="📚">📚</button>
+                            <button type="button" class="icon-btn" data-icon="💧">💧</button>
+                            <button type="button" class="icon-btn" data-icon="🧘">🧘</button>
+                            <button type="button" class="icon-btn" data-icon="💪">💪</button>
+                            <button type="button" class="icon-btn" data-icon="🎯">🎯</button>
+                            <button type="button" class="icon-btn" data-icon="📝">📝</button>
+                            <button type="button" class="icon-btn" data-icon="🎨">🎨</button>
+                            <button type="button" class="icon-btn" data-icon="💰">💰</button>
+                            <button type="button" class="icon-btn" data-icon="🌙">🌙</button>
+                            <button type="button" class="icon-btn" data-icon="☕">☕</button>
+                        </div>
+                    </div>
+                    <input type="hidden" id="habit-id">
+                    <div class="modal-actions">
+                        <button type="button" class="btn-secondary" data-close-modal>Cancelar</button>
+                        <button type="submit" class="btn-primary">Guardar</button>
+                    </div>
+                </form>
+            </div>
+        </template>
+
+        <template id="modal-task">
+            <div class="modal">
+                <div class="modal-header">
+                    <h3 id="modal-task-title">Nueva tarea</h3>
+                    <button class="btn-close" data-close-modal>&times;</button>
+                </div>
+                <form class="modal-body" id="form-task">
+                    <div class="form-group">
+                        <label for="task-title">Título</label>
+                        <input type="text" id="task-title" placeholder="¿Qué necesitas hacer?" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="task-description">Descripción (opcional)</label>
+                        <textarea id="task-description" rows="2" placeholder="Detalles adicionales..."></textarea>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group half">
+                            <label for="task-project">Proyecto</label>
+                            <select id="task-project">
+                                <option value="">Sin proyecto</option>
+                            </select>
+                        </div>
+                        <div class="form-group half">
+                            <label for="task-priority">Prioridad</label>
+                            <select id="task-priority">
+                                <option value="low">🟢 Baja</option>
+                                <option value="medium" selected>🟡 Media</option>
+                                <option value="high">🔴 Alta</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="task-due">Fecha límite (opcional)</label>
+                        <input type="date" id="task-due">
+                    </div>
+                    <input type="hidden" id="task-id">
+                    <div class="modal-actions">
+                        <button type="button" class="btn-secondary" data-close-modal>Cancelar</button>
+                        <button type="submit" class="btn-primary">Guardar</button>
+                    </div>
+                </form>
+            </div>
+        </template>
+
+        <template id="modal-goal">
+            <div class="modal">
+                <div class="modal-header">
+                    <h3 id="modal-goal-title">Nueva meta</h3>
+                    <button class="btn-close" data-close-modal>&times;</button>
+                </div>
+                <form class="modal-body" id="form-goal">
+                    <div class="form-group">
+                        <label for="goal-name">Nombre de la meta</label>
+                        <input type="text" id="goal-name" placeholder="Ej: Leer 12 libros este año" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="goal-area">Área</label>
+                        <select id="goal-area">
+                            <option value="">Sin área</option>
+                        </select>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group half">
+                            <label for="goal-start">Fecha inicio</label>
+                            <input type="date" id="goal-start" required>
+                        </div>
+                        <div class="form-group half">
+                            <label for="goal-end">Fecha objetivo</label>
+                            <input type="date" id="goal-end" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Tipo de seguimiento</label>
+                        <div class="radio-group vertical">
+                            <label class="radio-option"><input type="radio" name="goal-tracking" value="manual"
+                                    checked><span class="radio-label">📊 Manual (yo actualizo el %)</span></label>
+                            <label class="radio-option"><input type="radio" name="goal-tracking" value="number"><span
+                                    class="radio-label">🔢 Contador (X de Y)</span></label>
+                        </div>
+                    </div>
+                    <div class="form-group goal-counter-config hidden" id="goal-counter-config">
+                        <label>Meta objetivo</label>
+                        <div class="input-with-unit">
+                            <input type="number" id="goal-target-value" value="10" min="1">
+                            <input type="text" id="goal-target-unit" placeholder="libros, kms...">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Icono</label>
+                        <div class="icon-selector">
+                            <button type="button" class="icon-btn active" data-icon="🎯">🎯</button>
+                            <button type="button" class="icon-btn" data-icon="🏆">🏆</button>
+                            <button type="button" class="icon-btn" data-icon="⭐">⭐</button>
+                            <button type="button" class="icon-btn" data-icon="🚀">🚀</button>
+                            <button type="button" class="icon-btn" data-icon="💎">💎</button>
+                            <button type="button" class="icon-btn" data-icon="📈">📈</button>
+                            <button type="button" class="icon-btn" data-icon="🎓">🎓</button>
+                            <button type="button" class="icon-btn" data-icon="💪">💪</button>
+                        </div>
+                    </div>
+                    <input type="hidden" id="goal-id">
+                    <div class="modal-actions">
+                        <button type="button" class="btn-secondary" data-close-modal>Cancelar</button>
+                        <button type="submit" class="btn-primary">Guardar</button>
+                    </div>
+                </form>
+            </div>
+        </template>
+
+        <template id="modal-project">
+            <div class="modal">
+                <div class="modal-header">
+                    <h3 id="modal-project-title">Nuevo proyecto</h3>
+                    <button class="btn-close" data-close-modal>&times;</button>
+                </div>
+                <form class="modal-body" id="form-project">
+                    <div class="form-group">
+                        <label for="project-name">Nombre del proyecto</label>
+                        <input type="text" id="project-name" placeholder="Ej: Rediseño del sitio web" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="project-area">Área</label>
+                        <select id="project-area">
+                            <option value="">Sin área</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Icono</label>
+                        <div class="icon-selector">
+                            <button type="button" class="icon-btn active" data-icon="📁">📁</button>
+                            <button type="button" class="icon-btn" data-icon="💼">💼</button>
+                            <button type="button" class="icon-btn" data-icon="🏠">🏠</button>
+                            <button type="button" class="icon-btn" data-icon="💻">💻</button>
+                            <button type="button" class="icon-btn" data-icon="🎨">🎨</button>
+                            <button type="button" class="icon-btn" data-icon="📱">📱</button>
+                        </div>
+                    </div>
+                    <input type="hidden" id="project-id">
+                    <div class="modal-actions">
+                        <button type="button" class="btn-secondary" data-close-modal>Cancelar</button>
+                        <button type="submit" class="btn-primary">Guardar</button>
+                    </div>
+                </form>
+            </div>
+        </template>
+
+        <template id="modal-area">
+            <div class="modal">
+                <div class="modal-header">
+                    <h3 id="modal-area-title">Nueva área</h3>
+                    <button class="btn-close" data-close-modal>&times;</button>
+                </div>
+                <form class="modal-body" id="form-area">
+                    <div class="form-group">
+                        <label for="area-name">Nombre del área</label>
+                        <input type="text" id="area-name" placeholder="Ej: Salud, Trabajo, Estudio..." required>
+                    </div>
+                    <div class="form-group">
+                        <label>Color</label>
+                        <div class="color-picker">
+                            <button type="button" class="color-pick active" data-color="#6366f1"
+                                style="background:#6366f1"></button>
+                            <button type="button" class="color-pick" data-color="#8b5cf6"
+                                style="background:#8b5cf6"></button>
+                            <button type="button" class="color-pick" data-color="#ec4899"
+                                style="background:#ec4899"></button>
+                            <button type="button" class="color-pick" data-color="#14b8a6"
+                                style="background:#14b8a6"></button>
+                            <button type="button" class="color-pick" data-color="#f59e0b"
+                                style="background:#f59e0b"></button>
+                            <button type="button" class="color-pick" data-color="#ef4444"
+                                style="background:#ef4444"></button>
+                            <button type="button" class="color-pick" data-color="#22c55e"
+                                style="background:#22c55e"></button>
+                            <button type="button" class="color-pick" data-color="#3b82f6"
+                                style="background:#3b82f6"></button>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Icono</label>
+                        <div class="icon-selector">
+                            <button type="button" class="icon-btn active" data-icon="📂">📂</button>
+                            <button type="button" class="icon-btn" data-icon="💪">💪</button>
+                            <button type="button" class="icon-btn" data-icon="📚">📚</button>
+                            <button type="button" class="icon-btn" data-icon="💼">💼</button>
+                            <button type="button" class="icon-btn" data-icon="💰">💰</button>
+                            <button type="button" class="icon-btn" data-icon="❤️">❤️</button>
+                            <button type="button" class="icon-btn" data-icon="🎨">🎨</button>
+                            <button type="button" class="icon-btn" data-icon="🏠">🏠</button>
+                        </div>
+                    </div>
+                    <input type="hidden" id="area-id">
+                    <div class="modal-actions">
+                        <button type="button" class="btn-secondary" data-close-modal>Cancelar</button>
+                        <button type="submit" class="btn-primary">Guardar</button>
+                    </div>
+                </form>
+            </div>
+        </template>
+
+        <template id="modal-quick-add">
+            <div class="modal modal-quick">
+                <div class="modal-header">
+                    <h3>Agregar rápido</h3>
+                    <button class="btn-close" data-close-modal>&times;</button>
+                </div>
+                <div class="modal-body quick-add-options">
+                    <button class="quick-option" data-quick="habit"><span class="quick-icon">✅</span><span>Nuevo
+                            hábito</span></button>
+                    <button class="quick-option" data-quick="task"><span class="quick-icon">📝</span><span>Nueva
+                            tarea</span></button>
+                    <button class="quick-option" data-quick="goal"><span class="quick-icon">🎯</span><span>Nueva
+                            meta</span></button>
+                    <button class="quick-option" data-quick="project"><span class="quick-icon">📁</span><span>Nuevo
+                            proyecto</span></button>
+                </div>
+            </div>
+        </template>
+
+        <div class="modal-overlay hidden" id="modal-overlay"></div>
+        <div class="toast-container" id="toast-container"></div>
+    </div>
+    <script src="app.js"></script>
+</body>
+
+</html>
